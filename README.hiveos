@@ -1,0 +1,153 @@
+# HiveOS Integration for cpuminer-opt-supr
+
+## Overview
+
+cpuminer-opt-supr includes full HiveOS integration for easy deployment on mining rigs running HiveOS. The integration files are located in the `hiveos/` directory.
+
+## Quick Installation
+
+### Method 1: Custom Miner (Recommended)
+
+1. **Upload to your rig:**
+```bash
+ssh user@your-rig
+cd /hive/miners/custom
+mkdir cpuminer-opt-supr
+cd cpuminer-opt-supr
+```
+
+2. **Copy files:**
+   - Copy the compiled `cpuminer` binary
+   - Copy all files from `hiveos/` directory
+
+3. **Set permissions:**
+```bash
+chmod +x cpuminer h-*.sh
+```
+
+4. **Create Flight Sheet:**
+   - Go to HiveOS web interface → Flight Sheets
+   - Click "Add Flight Sheet"
+   - Select "Add Custom Miner"
+
+### Method 2: From URL
+
+If you host the miner package online:
+1. Create Flight Sheet with Custom Miner
+2. Set Installation URL to your package URL
+3. HiveOS will download and extract automatically
+
+## Flight Sheet Configuration
+
+| Field | Value |
+|-------|-------|
+| **Miner name** | cpuminer-opt-supr |
+| **Installation URL** | (your URL or leave empty) |
+| **Hash algorithm** | xelishashv3 |
+| **Wallet and worker** | %WAL%.%WORKER_NAME% |
+| **Pool URL** | stratum+tcp://xel.suprnova.cc:3333 |
+| **Password** | x |
+| **Extra config** | -t 64 (adjust threads as needed) |
+
+## Integration Files
+
+```
+hiveos/
+├── h-manifest.conf   # Miner metadata for HiveOS
+├── h-config.sh       # Configuration parser
+├── h-run.sh          # Miner startup script
+├── h-stats.sh        # Stats collector for dashboard
+└── README.md         # Detailed documentation
+```
+
+### h-manifest.conf
+Defines miner name, version, supported algorithms, and API port.
+
+### h-config.sh
+Parses flight sheet variables (CUSTOM_URL, CUSTOM_TEMPLATE, etc.) and generates miner configuration.
+
+### h-run.sh
+Launches the miner with proper command-line arguments. Supports:
+- Pool URL from flight sheet
+- Wallet/worker template
+- Thread count
+- Extra parameters
+
+### h-stats.sh
+Collects mining statistics and outputs JSON for the HiveOS dashboard:
+- Hashrate
+- Accepted/Rejected shares
+- CPU temperature
+- Uptime
+
+## Recommended Settings
+
+### Thread Count by CPU Type
+
+| CPU Type | Memory Channels | Recommended Threads |
+|----------|-----------------|---------------------|
+| TR PRO 5975WX | 8 | -t 64 (2× cores) |
+| TR 3970X | 4 | -t 80 (2.5× cores) |
+| EPYC 7xx2 | 8 | -t 128 (2× cores) |
+| Ryzen 5800X | 2 | -t 12 (1.5× cores) |
+
+### Enable HugePages (Important!)
+
+HugePages significantly improve XelisHash performance. Add to your rig:
+
+```bash
+# Via HiveOS Shell:
+hugepages 256
+
+# Or manually:
+sudo sysctl -w vm.nr_hugepages=256
+```
+
+To make permanent, add to Rig Config → AMD/Nvidia Config:
+```
+hugepages=256
+```
+
+## Troubleshooting
+
+### Miner won't start
+```bash
+# Check permissions
+ls -la /hive/miners/custom/cpuminer-opt-supr/
+
+# Test manually
+cd /hive/miners/custom/cpuminer-opt-supr
+./cpuminer -a xelishashv3 -o stratum+tcp://xel.suprnova.cc:3333 -u wallet.worker -p x
+```
+
+### No stats in dashboard
+- Verify API is running: `echo "summary" | nc 127.0.0.1 4048`
+- Check h-stats.sh output: `./h-stats.sh`
+
+### Low hashrate
+- Enable HugePages
+- Check BIOS memory interleaving settings
+- Try different thread counts
+
+## Example Output
+
+```
+    ..,,,,____----===== cpuminer-opt-supr v1.20 =====----____,,,,..
+        XelisHash v3 - by ocminer (admin@suprnova.cc)
+
+CPU: AMD Ryzen Threadripper 3970X 32-Core Processor
+Architecture: AMD Zen 2
+Logical CPUs: 64
+HugePages: YES (Total: 256, Free: 256)
+
+[2024-12-17 12:00:00] Stratum connect stratum+tcp://xel.suprnova.cc:3333
+[2024-12-17 12:00:01] XELIS: New job 00000000000012ae... (algo: xel/v3, diff: 61722.00)
+[2024-12-17 12:00:05] CPU: 25.24 kh/s
+[2024-12-17 12:00:10] Accepted A1 S0 R0 B0, 5.234 sec (167ms)
+```
+
+## Support
+
+- **Author:** ocminer (admin@suprnova.cc)
+- **Pool:** https://suprnova.cc
+- **License:** See LICENSE file (attribution required, non-commercial)

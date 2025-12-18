@@ -1,0 +1,252 @@
+# MMPOS (Minerstat) Integration for cpuminer-opt-supr
+
+## Overview
+
+cpuminer-opt-supr includes full MMPOS/Minerstat integration for easy deployment on mining rigs. The integration files are located in the `mmpos/` directory.
+
+## Quick Installation
+
+### Step 1: Upload to Your Rig
+
+```bash
+ssh user@your-rig
+cd /home/minerstat/minerstat-os/clients
+mkdir cpuminer-opt-supr
+cd cpuminer-opt-supr
+```
+
+### Step 2: Copy Files
+
+Copy the following to the directory:
+- Compiled `cpuminer` binary
+- All files from `mmpos/` directory
+
+### Step 3: Set Permissions
+
+```bash
+chmod +x cpuminer run.sh stats.sh
+```
+
+### Step 4: Configure in Minerstat Dashboard
+
+1. Go to Workers → Select your worker
+2. Go to Config tab
+3. Set mining client to "Custom"
+4. Configure the miner settings
+
+## Integration Files
+
+```
+mmpos/
+├── miner.json   # Miner metadata and settings schema
+├── run.sh       # Miner startup script
+├── stats.sh     # Stats collector for dashboard
+└── README.md    # Detailed documentation
+```
+
+### miner.json
+Defines miner capabilities, supported algorithms, API settings, and configurable options.
+
+### run.sh
+Startup script that accepts command-line arguments:
+```bash
+./run.sh --algo xelishashv3 \
+         --pool stratum+tcp://xel.suprnova.cc:3333 \
+         --wallet YOUR_WALLET \
+         --worker RIG_NAME \
+         --threads 64
+```
+
+### stats.sh
+Collects mining statistics via the cpuminer API and outputs JSON:
+```json
+{
+    "hashrate": 25240,
+    "accepted": 42,
+    "rejected": 0,
+    "uptime": 3600,
+    "temperature": 62,
+    "algorithm": "xelishashv3"
+}
+```
+
+## Configuration Options
+
+### Command Line Arguments
+
+| Argument | Description | Default |
+|----------|-------------|---------|
+| `--algo` | Mining algorithm | xelishashv3 |
+| `--pool` | Pool URL | (required) |
+| `--wallet` | Wallet address | (required) |
+| `--worker` | Worker name | (optional) |
+| `--pass` | Pool password | x |
+| `--threads` | Thread count | auto |
+| `--api-port` | API port | 4048 |
+| `--extra` | Extra arguments | (none) |
+
+### Environment Variables (Alternative)
+
+```bash
+export ALGO=xelishashv3
+export POOL=stratum+tcp://xel.suprnova.cc:3333
+export WALLET=your_wallet_address
+export WORKER=rig_name
+export THREADS=64
+export PASS=x
+```
+
+## Minerstat Dashboard Configuration
+
+### Basic Config
+
+```
+Mining client: Custom
+Path: /home/minerstat/minerstat-os/clients/cpuminer-opt-supr/run.sh
+Arguments: --algo xelishashv3 --pool stratum+tcp://xel.suprnova.cc:3333 --wallet YOUR_WALLET --worker %WORKER%
+```
+
+### With Thread Count
+
+```
+Arguments: --algo xelishashv3 --pool stratum+tcp://xel.suprnova.cc:3333 --wallet YOUR_WALLET --worker %WORKER% --threads 64
+```
+
+## Recommended Settings
+
+### Thread Count by CPU Type
+
+| CPU Type | Memory Channels | Recommended |
+|----------|-----------------|-------------|
+| TR PRO 5975WX | 8 | --threads 64 |
+| TR 3970X | 4 | --threads 80 |
+| EPYC 7xx2 | 8 | --threads 128 |
+| Ryzen 5800X | 2 | --threads 12 |
+
+### Enable HugePages
+
+HugePages significantly improve XelisHash performance:
+
+```bash
+# Enable temporarily
+sudo sysctl -w vm.nr_hugepages=256
+
+# Enable permanently
+echo "vm.nr_hugepages=256" | sudo tee -a /etc/sysctl.conf
+sudo sysctl -p
+```
+
+### CPU Performance Governor
+
+For maximum hashrate, set CPU governor to performance:
+
+```bash
+echo performance | sudo tee /sys/devices/system/cpu/cpu*/cpufreq/scaling_governor
+```
+
+## API Access
+
+The miner exposes a statistics API on port 4048 (configurable).
+
+### Query Stats Manually
+
+```bash
+# Summary
+echo "summary" | nc 127.0.0.1 4048
+
+# Threads
+echo "threads" | nc 127.0.0.1 4048
+```
+
+### Stats Script
+
+```bash
+./stats.sh
+```
+
+Output:
+```json
+{
+    "hashrate": 25240,
+    "hashrate_unit": "H/s",
+    "accepted": 42,
+    "rejected": 0,
+    "uptime": 3600,
+    "difficulty": 61722,
+    "temperature": 62,
+    "algorithm": "xelishashv3",
+    "miner": "cpuminer-opt-supr",
+    "version": "1.20"
+}
+```
+
+## Troubleshooting
+
+### Miner Won't Start
+
+```bash
+# Check if binary exists and is executable
+ls -la /home/minerstat/minerstat-os/clients/cpuminer-opt-supr/
+
+# Test manually
+cd /home/minerstat/minerstat-os/clients/cpuminer-opt-supr
+./cpuminer -a xelishashv3 -o stratum+tcp://xel.suprnova.cc:3333 -u wallet -p x
+
+# Check run.sh
+./run.sh --pool stratum+tcp://xel.suprnova.cc:3333 --wallet YOUR_WALLET
+```
+
+### No Stats in Dashboard
+
+```bash
+# Check if API is responding
+echo "summary" | nc 127.0.0.1 4048
+
+# Check stats.sh output
+./stats.sh
+```
+
+### Low Hashrate
+
+1. **Enable HugePages** - Most important!
+2. **Check thread count** - Try different values
+3. **Check CPU governor** - Should be "performance"
+4. **Check BIOS settings** - Memory interleaving enabled
+
+### Log File
+
+The miner writes logs to `miner.log` in the miner directory:
+```bash
+tail -f /home/minerstat/minerstat-os/clients/cpuminer-opt-supr/miner.log
+```
+
+## Example Output
+
+```
+========================================
+cpuminer-opt-supr v1.20
+XelisHash v3 Miner by ocminer
+========================================
+Algorithm: xelishashv3
+Pool: stratum+tcp://xel.suprnova.cc:3333
+User: wallet.worker
+Threads: 64
+API Port: 4048
+========================================
+
+    ..,,,,____----===== cpuminer-opt-supr v1.20 =====----____,,,,..
+        XelisHash v3 - by ocminer (admin@suprnova.cc)
+
+CPU: AMD Ryzen Threadripper 3970X 32-Core Processor
+HugePages: YES (Total: 256, Free: 256)
+
+[2024-12-17 12:00:00] Stratum connect stratum+tcp://xel.suprnova.cc:3333
+[2024-12-17 12:00:05] CPU: 25.24 kh/s
+[2024-12-17 12:00:10] Accepted A1 S0 R0 B0, 5.234 sec (167ms)
+```
+
+## Support
+
+- **Author:** ocminer (admin@suprnova.cc)
+- **Pool:** https://suprnova.cc
+- **License:** See LICENSE file (attribution required, non-commercial)

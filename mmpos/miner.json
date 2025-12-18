@@ -1,0 +1,37 @@
+{
+    "name": "cpuminer-opt-supr",
+    "version": "1.23",
+    "description": "XelisHash v3 CPU Miner by ocminer",
+    "author": "ocminer (admin@suprnova.cc)",
+    "type": "cpu",
+    "algorithms": [
+        "xelishashv3",
+        "xelishash"
+    ],
+    "default_algorithm": "xelishashv3",
+    "api": {
+        "type": "cpuminer",
+        "port": 4048,
+        "host": "127.0.0.1"
+    },
+    "settings": {
+        "threads": {
+            "type": "number",
+            "description": "Number of mining threads",
+            "default": 0,
+            "hint": "0 = auto (2x physical cores recommended for XelisHash)"
+        },
+        "cpu_affinity": {
+            "type": "string",
+            "description": "CPU affinity mask",
+            "default": "",
+            "hint": "Hex mask for CPU pinning"
+        },
+        "hugepages": {
+            "type": "boolean",
+            "description": "Enable HugePages",
+            "default": true,
+            "hint": "Requires: sysctl -w vm.nr_hugepages=256"
+        }
+    }
+}
