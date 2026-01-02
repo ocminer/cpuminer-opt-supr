@@ -56,6 +56,7 @@ Supported Algorithms
                           hex           x16r-hex
                           hmq1725       
                           jha           Jackpotcoin
+                          randomjuno    JunoCash
                           keccak        Maxcoin
                           keccakc       Creative coin
                           lbry          LBC, LBRY Credits
