@@ -49,9 +49,10 @@ Supported Algorithms
                           bmw           BMW 256
                           bmw512        BMW 512
                           c11           
-                          decred
+                          decred        BLAKE3
                           deep          Deepcoin (DCN)
                           dmd-gr        Diamond-Groestl
+                          gapcoin       Primesearch 
                           groestl       Groestl coin
                           hex           x16r-hex
                           hmq1725       
