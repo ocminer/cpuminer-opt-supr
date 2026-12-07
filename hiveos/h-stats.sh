@@ -92,6 +92,6 @@ cat << EOF
     "uptime": $uptime,
     "ar": [$accepted, $rejected],
     "algo": "$ALGO",
-    "ver": "1.19"
+    "ver": "$CUSTOM_VERSION"
 }
 EOF

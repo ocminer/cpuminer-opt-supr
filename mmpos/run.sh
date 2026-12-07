@@ -3,7 +3,7 @@
 # XelisHash v3 CPU Miner by ocminer (admin@suprnova.cc)
 
 MINER_DIR="$(cd "$(dirname "$0")" && pwd)"
-MINER_BIN="$MINER_DIR/cpuminer"
+MINER_BIN="$MINER_DIR/cpuminer-opt-supr"
 MINER_LOG="$MINER_DIR/miner.log"
 
 # Default values
@@ -62,8 +62,8 @@ CMD="$CMD --api-bind=127.0.0.1:$API_PORT"
 [[ -n "$EXTRA" ]] && CMD="$CMD $EXTRA"
 
 echo "========================================"
-echo "cpuminer-opt-supr v1.20"
-echo "XelisHash v3 Miner by ocminer"
+echo "cpuminer-opt-supr v1.48"
+echo "Multi-algo CPU Miner by ocminer"
 echo "========================================"
 echo "Algorithm: $ALGO"
 echo "Pool: $POOL"

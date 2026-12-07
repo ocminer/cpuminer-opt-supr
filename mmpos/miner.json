@@ -1,12 +1,16 @@
 {
     "name": "cpuminer-opt-supr",
-    "version": "1.23",
-    "description": "XelisHash v3 CPU Miner by ocminer",
+    "version": "1.48",
+    "description": "Multi-algo CPU Miner by ocminer (XelisHash, RandomX rx/blockzero, rx/zecnero2, etc.)",
     "author": "ocminer (admin@suprnova.cc)",
     "type": "cpu",
     "algorithms": [
         "xelishashv3",
-        "xelishash"
+        "xelishash",
+        "rx/blockzero",
+        "rxjuno",
+        "rx/zecnero2",
+        "rx0"
     ],
     "default_algorithm": "xelishashv3",
     "api": {

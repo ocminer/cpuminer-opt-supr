@@ -58,6 +58,7 @@ Supported Algorithms
                           hmq1725       
                           jha           Jackpotcoin
                           randomjuno    JunoCash
+                          rx/zecnero2   Zecnero (ZMR), RandomX v2 + Zecnero salt (aliases rxzmr, rx/zmr2)
                           keccak        Maxcoin
                           keccakc       Creative coin
                           lbry          LBC, LBRY Credits
