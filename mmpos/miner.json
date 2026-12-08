@@ -1,6 +1,6 @@
 {
     "name": "cpuminer-opt-supr",
-    "version": "1.48",
+    "version": "1.49",
     "description": "Multi-algo CPU Miner by ocminer (XelisHash, RandomX rx/blockzero, rx/zecnero2, etc.)",
     "author": "ocminer (admin@suprnova.cc)",
     "type": "cpu",

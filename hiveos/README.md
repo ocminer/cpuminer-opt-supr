@@ -12,7 +12,7 @@ cd cpuminer-opt-supr
 
 2. Extract and set permissions:
 ```bash
-chmod +x cpuminer h-*.sh
+chmod +x cpuminer-opt-supr h-*.sh
 ```
 
 3. In HiveOS web interface:
@@ -44,7 +44,7 @@ chmod +x cpuminer h-*.sh
 
 ```
 /hive/miners/custom/cpuminer-opt-supr/
-├── cpuminer              # Main binary
+├── cpuminer-opt-supr     # Main binary
 ├── h-manifest.conf       # Miner metadata
 ├── h-config.sh          # Configuration script
 ├── h-run.sh             # Startup script
@@ -68,7 +68,7 @@ sudo sysctl -w vm.nr_hugepages=256
 ## Troubleshooting
 
 **Miner not starting:**
-- Check permissions: `chmod +x cpuminer h-*.sh`
+- Check permissions: `chmod +x cpuminer-opt-supr h-*.sh`
 - Check logs: `journalctl -u hive -f`
 
 **Low hashrate:**

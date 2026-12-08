@@ -62,7 +62,7 @@ CMD="$CMD --api-bind=127.0.0.1:$API_PORT"
 [[ -n "$EXTRA" ]] && CMD="$CMD $EXTRA"
 
 echo "========================================"
-echo "cpuminer-opt-supr v1.48"
+echo "cpuminer-opt-supr v1.49"
 echo "Multi-algo CPU Miner by ocminer"
 echo "========================================"
 echo "Algorithm: $ALGO"

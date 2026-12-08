@@ -12,7 +12,7 @@ cd cpuminer-opt-supr
 
 2. Set permissions:
 ```bash
-chmod +x cpuminer run.sh stats.sh
+chmod +x cpuminer-opt-supr run.sh stats.sh
 ```
 
 3. In Minerstat web interface:
@@ -47,7 +47,7 @@ export PASS=x
 
 ```
 /home/minerstat/minerstat-os/clients/cpuminer-opt-supr/
-├── cpuminer           # Main binary
+├── cpuminer-opt-supr  # Main binary
 ├── miner.json         # Miner metadata
 ├── run.sh            # Startup script
 ├── stats.sh          # Stats for dashboard
@@ -98,7 +98,7 @@ Or use the stats script:
 ## Troubleshooting
 
 **Miner not starting:**
-- Check permissions: `chmod +x cpuminer run.sh`
+- Check permissions: `chmod +x cpuminer-opt-supr run.sh`
 - Check log: `cat miner.log`
 
 **Stats not showing in dashboard:**
