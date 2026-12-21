@@ -55,7 +55,7 @@ get_stats() {
     "temperature": $temp,
     "algorithm": "xelishashv3",
     "miner": "cpuminer-opt-supr",
-    "version": "1.49"
+    "version": "1.50"
 }
 EOF
 }

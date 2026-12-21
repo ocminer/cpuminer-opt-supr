@@ -1,7 +1,7 @@
 {
     "name": "cpuminer-opt-supr",
-    "version": "1.49",
-    "description": "Multi-algo CPU Miner by ocminer (XelisHash, RandomX rx/blockzero, rx/zecnero2, etc.)",
+    "version": "1.50",
+    "description": "Multi-algo CPU Miner by ocminer (XelisHash, RandomX rx/blockzero, rx/zecnero2, rx/powm, etc.)",
     "author": "ocminer (admin@suprnova.cc)",
     "type": "cpu",
     "algorithms": [
@@ -10,6 +10,7 @@
         "rx/blockzero",
         "rxjuno",
         "rx/zecnero2",
+        "rx/powm",
         "rx0"
     ],
     "default_algorithm": "xelishashv3",

@@ -59,6 +59,7 @@ Supported Algorithms
                           jha           Jackpotcoin
                           randomjuno    JunoCash
                           rx/zecnero2   Zecnero (ZMR), RandomX v2 + Zecnero salt (aliases rxzmr, rx/zmr2)
+                          rx/powm       PowMachina (POWM) CPU lane, RandomX v2 + MachinaHash-C salt (aliases rxpowm, powm, powmachina)
                           keccak        Maxcoin
                           keccakc       Creative coin
                           lbry          LBC, LBRY Credits
